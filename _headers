@@ -1,10 +1,13 @@
-# Security headers (checklist: security headers / force HTTPS is host-default).
+# Security headers. HTTPS is NOT forced by the host: plain http answered 200 on 20 Nov 2026. HSTS
+# (no includeSubDomains, no preload) keeps a browser on https once it has seen https; the http->https
+# redirect itself is Cloudflare's "Always Use HTTPS" setting.
 # Netlify and Cloudflare Pages both honor this _headers file format.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
   Content-Security-Policy: default-src 'none'; script-src https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'
 
 # The sample report links out to Deque fix guides and uses inline styles too;
