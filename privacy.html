@@ -83,6 +83,7 @@ main { padding-block: var(--s8) }
 @media (hover: hover) { .back a:hover { color: var(--accent); border-bottom-color: var(--accent) } }
 .site-foot { border-top: 1px solid var(--rule); padding-block: var(--s6); font-size: var(--step--1) }
 .site-foot p { max-width: none }
+.site-foot p + p { margin-top: var(--s3) }
 .site-foot strong { color: var(--ink) }
 .skip {
   position: absolute; left: var(--s4); top: var(--s4); z-index: 20;
@@ -94,6 +95,69 @@ main { padding-block: var(--s8) }
 .skip:focus { transform: none }
 a[href^="mailto:"], .btn { overflow-wrap: anywhere; }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "Organization",
+    "ProfessionalService"
+   ],
+   "@id": "https://theaccessauditor.com/#organization",
+   "name": "The Access Audit",
+   "url": "https://theaccessauditor.com/",
+   "logo": "https://theaccessauditor.com/og.png",
+   "email": "aaron@theaccessauditor.com"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://theaccessauditor.com/#website",
+   "url": "https://theaccessauditor.com/",
+   "name": "The Access Audit",
+   "publisher": {
+    "@id": "https://theaccessauditor.com/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://theaccessauditor.com/privacy.html#webpage",
+   "url": "https://theaccessauditor.com/privacy.html",
+   "name": "Privacy — The Access Audit",
+   "description": "What The Access Audit collects (very little) and what happens to it.",
+   "dateModified": "2026-11-26",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://theaccessauditor.com/#website"
+   },
+   "publisher": {
+    "@id": "https://theaccessauditor.com/#organization"
+   },
+   "breadcrumb": {
+    "@id": "https://theaccessauditor.com/privacy.html#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://theaccessauditor.com/privacy.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "The Access Audit",
+     "item": "https://theaccessauditor.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Privacy",
+     "item": "https://theaccessauditor.com/privacy.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -136,6 +200,7 @@ a[href^="mailto:"], .btn { overflow-wrap: anywhere; }
   <div class="shell">
     <p><strong>The Access Audit</strong> — independent WCAG testing by Aaron Siebold.
     <a href="mailto:aaron@theaccessauditor.com">aaron@theaccessauditor.com</a></p>
+    <p><a href="/#pricing">Pricing</a> &middot; <a href="sample-report.html">Sample report</a> &middot; <a href="about.html">About</a> &middot; <a href="terms.html">Terms of service</a></p>
   </div>
 </footer>
 
