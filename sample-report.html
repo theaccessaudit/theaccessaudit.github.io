@@ -290,7 +290,7 @@
   <p class="verdict"><b>6 distinct issues</b> were found across
        <b>4 pages</b>, appearing <b>22</b> times in total.
        Of those, <b>6</b>
-              are ranked critical or serious &mdash; the two levels
+              are ranked critical or serious, the two levels
               axe-core reserves for barriers that stop a task rather than slow it down.
        Every entry below names the rule, the pages it appears on, the exact elements, and the fix.</p>
 </div>
@@ -325,8 +325,7 @@ engines: axe-core and IBM Equal Access</p>
 <h2 id="findings">Findings</h2>
 
 <div class="note">Grouped by rule and ordered by severity. Each entry names the pages it appears
-on, shows the exact elements involved, and links to the step-by-step fix for that rule — this
-section is written to be handed straight to whoever maintains the site.</div>
+on, shows the exact elements involved, and links to the step-by-step fix for that rule. You can hand this section straight to whoever maintains the site.</div>
 
   <details class="finding" id="f1">
     <summary>
@@ -526,7 +525,7 @@ section is written to be handed straight to whoever maintains the site.</div>
 <h2 id="keyboard">Keyboard walk</h2>
 <div class="note">A scan reads markup. This section is different: a real browser pressed the
 <kbd>Tab</kbd> key through 4 pages and
-recorded what a visitor who cannot use a mouse actually experiences — what they can reach, where
+recorded what a visitor who cannot use a mouse actually experiences: what they can reach, where
 focus becomes invisible, whether it ever gets trapped, and whether the order of the page still
 makes sense. Real key presses are used rather than scripted focus, because a browser only shows
 its focus ring for genuine keyboard input; measuring the scripted kind would report missing focus
@@ -566,7 +565,7 @@ scanned pages walked, <b>62</b> interactive elements found and
     <div class="fbody">
       <p class="fdev"><span class="lbl">For your developer</span> No visible focus indicator</p>
       <p>16 of 17 focusable elements look identical whether or not they have keyboard focus: a &quot;The Access Audit&quot;, a &quot;Northwind Ceramics&quot;, a &quot;Shop&quot;, a &quot;Mugs&quot;, a &quot;Bowls&quot;, a &quot;Cart&quot;, button, button, and 8 more. A keyboard visitor cannot tell where they are on the page.</p>
-      <p class="fixlink"><span class="lbl">Fix</span> Remove any `outline: none` / `outline: 0` that is not immediately replaced by another visible indicator, and style :focus-visible explicitly — an outline with an offset, or a clear background or shadow change.</p>
+      <p class="fixlink"><span class="lbl">Fix</span> Remove any `outline: none` / `outline: 0` that is not immediately replaced by another visible indicator, and style :focus-visible explicitly: an outline with an offset, or a clear background or shadow change.</p>
       <p class="affected"><span class="lbl">Affected pages</span> <code>https://theaccessauditor.com/demo-store/</code> <code>https://theaccessauditor.com/demo-store/mug.html</code> <code>https://theaccessauditor.com/demo-store/bowl.html</code> <code>https://theaccessauditor.com/demo-store/cart.html</code></p>
     </div>
   </details>
@@ -591,14 +590,14 @@ scanned pages walked, <b>62</b> interactive elements found and
 <h2 id="pages">Pages scanned</h2>
 <table><thead><tr><th>URL</th><th class="n wrap">Issues on this page</th><th class="n">Checks passed</th></tr></thead><tbody><tr><td><code>https://theaccessauditor.com/demo-store/</code></td><td class="n">4</td><td class="n">15</td></tr><tr><td><code>https://theaccessauditor.com/demo-store/mug.html</code></td><td class="n">3</td><td class="n">11</td></tr><tr><td><code>https://theaccessauditor.com/demo-store/bowl.html</code></td><td class="n">3</td><td class="n">11</td></tr><tr><td><code>https://theaccessauditor.com/demo-store/cart.html</code></td><td class="n">4</td><td class="n">12</td></tr></tbody></table>
 <h2 id="crosscheck">Independent second-engine cross-check</h2>
-<div class="note">Every page was also tested with IBM's Equal Access engine — a second,
+<div class="note">Every page was also tested with IBM's Equal Access engine, a second,
 independently developed accessibility checker. Running two engines catches issues either one
 alone would miss and confirms the findings above aren't one tool's opinion. The IBM engine
 flagged <strong>50</strong> violations across
 4 pages, listed here for review.
 <strong>This number is not comparable to the total above.</strong> It is produced by IBM's
 <code>IBM_Accessibility</code> ruleset, which covers WCAG 2.1 A/AA <em>plus IBM's own
-additional requirements</em>, and its rule taxonomy differs from axe-core's — so the two
+additional requirements</em>, and its rule taxonomy differs from axe-core's, so the two
 counts measure different things and are never merged. The severity-ranked findings above
 remain the WCAG 2.1 A/AA result this audit is scoped to.</div>
 <table><thead><tr><th>IBM rule</th><th class="n">Count</th><th>Description</th></tr></thead><tbody><tr><td><code>svg_graphics_labelled</code></td><td class="n">15</td><td>The SVG element has no accessible name</td></tr><tr><td><code>input_label_exists</code></td><td class="n">14</td><td>Form control element &lt;button&gt; has no associated label</td></tr><tr><td><code>aria_eventhandler_role_valid</code></td><td class="n">9</td><td>The &lt;div&gt; element with 'onclick' does not have a valid ARIA role specified</td></tr><tr><td><code>a_text_purpose</code></td><td class="n">5</td><td>Hyperlink has no link text, label or image with a text alternative</td></tr><tr><td><code>aria_content_in_landmark</code></td><td class="n">4</td><td>Content is not within a landmark element</td></tr><tr><td><code>img_alt_valid</code></td><td class="n">1</td><td>The image has neither an accessible name nor is marked as decorative or redundant</td></tr><tr><td><code>text_contrast_sufficient</code></td><td class="n">1</td><td>Text contrast of 2.06 with its background is less than the WCAG AA minimum requirements for text of size 12px and weight of 700</td></tr><tr><td><code>html_lang_exists</code></td><td class="n">1</td><td>Page detected as HTML, but does not have a 'lang' attribute</td></tr></tbody></table>
@@ -606,13 +605,13 @@ remain the WCAG 2.1 A/AA result this audit is scoped to.</div>
 <div class="note">The same crawl that produced the findings above also records what a
 machine can read from each page: the structured data, the page titles, and the rules your
 site states for automated crawlers. These are <strong>not WCAG findings</strong> and are not
-part of the conformance result — they are listed because the crawl had already collected
+part of the conformance result. They are listed because the crawl had already collected
 them, and because several of them are the <em>same fix</em> as an accessibility item above.
 An unnamed button is announced as "button" by a screen reader, and it is equally opaque to
 anything else reading the page.
 <br><br><strong>What this does and does not tell you.</strong> It reports whether your pages
 are readable by a machine. It says nothing about whether any assistant or search engine will
-choose to use them — that is not something we control or can verify, and no part of this
+choose to use them. That is not something we control or can verify, and no part of this
 report should be read as a claim about it.</div>
 
   <details class="finding compact">
@@ -626,7 +625,7 @@ report should be read as a claim about it.</div>
     </summary>
     <div class="fbody">
       <p>None of the 4 pages scanned carry JSON-LD or microdata. Everything about who this business is has to be inferred from prose.</p>
-      <p class="fixlink"><span class="lbl">Fix</span> Add an Organization or LocalBusiness block on the homepage first — name, URL, address, phone.</p>
+      <p class="fixlink"><span class="lbl">Fix</span> Add an Organization or LocalBusiness block on the homepage first: name, URL, address, phone.</p>
     </div>
   </details>
 
@@ -641,7 +640,7 @@ report should be read as a claim about it.</div>
     </summary>
     <div class="fbody">
       <p>&quot;products — northwind ceramics&quot; on 2 pages (https://theaccessauditor.com/demo-store/mug.html, https://theaccessauditor.com/demo-store/bowl.html)</p>
-      <p class="fixlink"><span class="lbl">Fix</span> Write a distinct title per page — identical ones make the pages indistinguishable.</p>
+      <p class="fixlink"><span class="lbl">Fix</span> Write a distinct title per page. Identical ones make the pages indistinguishable.</p>
     </div>
   </details>
 
@@ -671,7 +670,7 @@ report should be read as a claim about it.</div>
     </summary>
     <div class="fbody">
       <p>&quot;small-batch stoneware, thrown and glazed by hand in ojai, ca&quot; on 3 pages (https://theaccessauditor.com/demo-store/, https://theaccessauditor.com/demo-store/mug.html)</p>
-      <p class="fixlink"><span class="lbl">Fix</span> Write a distinct meta description per page — identical ones make the pages indistinguishable.</p>
+      <p class="fixlink"><span class="lbl">Fix</span> Write a distinct meta description per page. Identical ones make the pages indistinguishable.</p>
     </div>
   </details>
 <h2 id="ownership">Where a finding actually lives</h2>
@@ -688,7 +687,7 @@ back passed or failed. None was left undecided. The checks in the next section a
 
 <h2 id="manual">What automated scanning cannot check</h2>
 <div class="note">Automated engines reliably detect roughly half of WCAG issues. Full conformance
-also depends on the checks below, which require a human reviewer — they are listed here so this
+also depends on the checks below, which require a human reviewer. They are listed here so this
 report never overstates what a scan alone proves.</div>
 <table>
   <thead><tr><th>Manual check</th><th>Why it matters</th></tr></thead>
@@ -696,7 +695,7 @@ report never overstates what a scan alone proves.</div>
   <tr><td>Keyboard-only navigation</td><td>Every interactive element must be reachable and operable without a mouse (WCAG 2.1.1)</td></tr>
   <tr><td>Screen-reader task flows</td><td>Announcements, reading order, and form feedback in VoiceOver/NVDA (WCAG 4.1.2, 1.3.1)</td></tr>
   <tr><td>Focus visibility &amp; order</td><td>A visible focus indicator following a logical sequence (WCAG 2.4.3, 2.4.7)</td></tr>
-  <tr><td>Alt-text quality</td><td>A scan verifies alt text exists — a human verifies it is meaningful (WCAG 1.1.1)</td></tr>
+  <tr><td>Alt-text quality</td><td>A scan verifies alt text exists; a human verifies it is meaningful (WCAG 1.1.1)</td></tr>
   <tr><td>Media captions &amp; transcripts</td><td>Accuracy of captions on video/audio content (WCAG 1.2.x)</td></tr>
   <tr><td>Zoom &amp; reflow</td><td>Content usable at 200% zoom and 320 CSS px width without loss of content or functionality (WCAG 1.4.4 Resize Text, 1.4.10 Reflow)</td></tr>
   <tr><td>Motion &amp; auto-playing content</td><td>Anything that moves, blinks or scrolls for more than five seconds can be paused, stopped or hidden (WCAG 2.2.2)</td></tr>
@@ -709,8 +708,7 @@ issues; full conformance also requires manual review (keyboard navigation, scree
 context-dependent judgments). This report is a technical assessment, not legal advice, a
 certification, or a guarantee against litigation.</p>
 <p><strong>On the machine-readability section:</strong> those findings are
-<strong>not WCAG results</strong> and form no part of the conformance assessment above — the
-scan collected them on the same crawl, and they are included because several of them are the
+<strong>not WCAG results</strong> and form no part of the conformance assessment above. The scan collected them on the same crawl, and they are included because several of them are the
 same fix as an accessibility finding. They describe whether a machine can <em>read</em> a page:
 its structured data, its titles, and the crawler rules the site itself states. They say nothing
 about whether any search engine or assistant will <em>use</em> the page. That is not measured

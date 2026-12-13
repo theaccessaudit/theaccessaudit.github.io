@@ -28,6 +28,6 @@ Allow: /
 Sitemap: https://theaccessauditor.com/sitemap.xml
 
 # The deliberately broken demo store our published sample report audits.
-# Crawlable on purpose — our own scanner honors robots.txt, and blocking it
+# Crawlable on purpose: our own scanner honors robots.txt, and blocking it
 # here would stop us auditing it. Kept out of results by a noindex on every
 # page instead, and out of sitemap.xml.
